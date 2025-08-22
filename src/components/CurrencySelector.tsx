@@ -19,22 +19,26 @@ const CurrencySelector: React.FC<CurrencySelectorProps> = ({
 
   const baseClasses = variant === 'compact'
     ? 'bg-gray-800 border-gray-600 text-gray-200 text-sm px-3 py-2'
-    : 'bg-white border-gray-300 text-gray-900 px-4 py-3';
+    : 'bg-gradient-to-r from-blue-50 to-indigo-50 border-blue-200 text-gray-900 px-4 py-3';
 
   return (
     <div className={`relative ${className}`}>
-      <label className="block text-sm font-medium text-gray-700 mb-2">
-        💰 Currency Preference
+      <label className="block text-sm font-bold text-blue-700 mb-2 flex items-center gap-2">
+        <span className="text-lg">💰</span>
+        <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+          Currency Preference
+        </span>
       </label>
       <select
         value={selectedCurrency}
         onChange={handleCurrencyChange}
         className={`
           ${baseClasses}
-          border-2 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500
-          appearance-none cursor-pointer transition-all duration-200
-          hover:border-blue-400 hover:shadow-md focus:outline-none pr-10
-          font-medium shadow-sm
+          border-2 rounded-xl focus:ring-4 focus:ring-blue-300 focus:border-blue-500
+          appearance-none cursor-pointer transition-all duration-300
+          hover:border-blue-400 hover:shadow-lg hover:scale-105 focus:outline-none pr-12
+          font-semibold shadow-md backdrop-blur-sm
+          transform hover:-translate-y-0.5
         `}
         aria-label="Select your preferred currency"
         title="Click to change currency"
@@ -50,12 +54,13 @@ const CurrencySelector: React.FC<CurrencySelectorProps> = ({
       </select>
       <ChevronDown 
         className={`
-          absolute right-3 top-1/2 transform -translate-y-1/2 pointer-events-none
-          ${variant === 'compact' ? 'w-4 h-4 text-gray-400' : 'w-5 h-5 text-gray-500'}
-          transition-transform duration-200
+          absolute right-4 top-1/2 transform -translate-y-1/2 pointer-events-none
+          ${variant === 'compact' ? 'w-4 h-4 text-gray-400' : 'w-6 h-6 text-blue-500'}
+          transition-all duration-300 group-hover:rotate-180
         `}
       />
-      <div className="absolute inset-0 rounded-lg pointer-events-none border-2 border-transparent hover:border-blue-300 transition-colors duration-200"></div>
+      <div className="absolute inset-0 rounded-xl pointer-events-none bg-gradient-to-r from-blue-400/10 to-indigo-400/10 opacity-0 hover:opacity-100 transition-opacity duration-300"></div>
+      <div className="absolute -inset-1 rounded-xl bg-gradient-to-r from-blue-400 to-indigo-400 opacity-0 hover:opacity-20 blur transition-opacity duration-300 pointer-events-none"></div>
     </div>
   );
 };
