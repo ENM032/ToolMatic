@@ -1,0 +1,32 @@
+import { memo } from 'react';
+import { Loader2 } from 'lucide-react';
+
+interface LoadingSpinnerProps {
+  size?: 'sm' | 'md' | 'lg';
+  className?: string;
+  'aria-label'?: string;
+}
+
+const LoadingSpinner = memo<LoadingSpinnerProps>(({ 
+  size = 'md', 
+  className = '', 
+  'aria-label': ariaLabel = 'Loading' 
+}) => {
+  const sizeClasses = {
+    sm: 'w-4 h-4',
+    md: 'w-6 h-6',
+    lg: 'w-8 h-8'
+  };
+
+  return (
+    <Loader2 
+      className={`animate-spin ${sizeClasses[size]} ${className}`}
+      aria-label={ariaLabel}
+      role="status"
+    />
+  );
+});
+
+LoadingSpinner.displayName = 'LoadingSpinner';
+
+export default LoadingSpinner;

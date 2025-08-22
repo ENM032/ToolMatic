@@ -1,0 +1,124 @@
+/* Global styles - consolidated from index.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  @apply bg-slate-50 text-slate-900;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none;
+  }
+  
+  .btn-primary {
+    @apply bg-blue-600 text-white hover:bg-blue-700;
+  }
+  
+  .btn-secondary {
+    @apply bg-gray-200 text-gray-900 hover:bg-gray-300;
+  }
+  
+  .btn-outline {
+    @apply border border-slate-300 hover:bg-slate-100 hover:text-slate-900;
+  }
+  
+  .card {
+    @apply rounded-lg border border-gray-200 bg-white text-gray-900 shadow-sm p-6;
+  }
+  
+  .input {
+    @apply flex h-10 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm placeholder:text-slate-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  
+  .error-text {
+    @apply text-red-600 text-sm mt-1;
+  }
+  
+  .success-text {
+    @apply text-green-600 text-sm mt-1;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  
+  /* Common flex utilities */
+  .flex-center {
+    @apply flex items-center justify-center;
+  }
+  
+  .flex-between {
+    @apply flex items-center justify-between;
+  }
+  
+  .flex-start {
+    @apply flex items-center justify-start;
+  }
+  
+  .flex-end {
+    @apply flex items-center justify-end;
+  }
+  
+  .flex-col-center {
+    @apply flex flex-col items-center justify-center;
+  }
+  
+  .flex-start-top {
+    @apply flex items-start;
+  }
+  
+  /* Common spacing utilities */
+  .space-x-2 > * + * {
+    @apply ml-2;
+  }
+  
+  .space-x-3 > * + * {
+    @apply ml-3;
+  }
+  
+  .space-x-4 > * + * {
+    @apply ml-4;
+  }
+  
+  /* Common component patterns */
+  .list-item-bullet {
+    @apply w-2 h-2 bg-blue-600 rounded-full mt-2 mr-3 flex-shrink-0;
+  }
+  
+  .icon-circle {
+    @apply w-12 h-12 rounded-full flex-center;
+  }
+  
+  .icon-circle-sm {
+    @apply w-5 h-5 rounded-full flex-center;
+  }
+  
+  .result-card {
+    @apply flex-between p-3 bg-gray-50 rounded-lg;
+  }
+}
